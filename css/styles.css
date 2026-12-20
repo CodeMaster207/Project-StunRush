@@ -1,0 +1,136 @@
+/* Card + button shape borrowed from Project PaySense (src/components/ui.tsx):
+   rounded white cards, 2px border, hard offset shadow, buttons that press down.
+   Palette is Kahoot-style purple + yellow. */
+:root {
+  --p-900: #25085a;   /* ink / borders / walls */
+  --p-800: #321068;
+  --p-700: #46178f;   /* page background (Kahoot purple) */
+  --p-600: #5b2bb0;
+  --p-400: #8c64d6;
+  --p-200: #d9c9f3;
+  --p-100: #efe8fa;
+  --p-50:  #f7f3fd;
+  --y-500: #ffc00a;   /* buttons */
+  --y-600: #f0a800;
+  --y-700: #b87c00;   /* button shadow */
+  --y-300: #ffd95c;
+  --y-200: #ffe8a1;   /* visible cells */
+  --y-100: #fff4cc;
+  --fog:   #e9e1f5;   /* unseen cells */
+  --red-100: #ffe1e4;
+  --red-500: #e21b3c; /* flag + opponent (Kahoot red) */
+  --red-700: #a8142c;
+  --font: Montserrat, Nunito, ui-rounded, "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; min-height: 100vh; min-height: 100dvh; display: grid; place-items: center;
+  background: var(--p-700); color: var(--p-900);
+  font: 15px/1.4 var(--font);
+}
+#app {
+  width: min(100%, 560px);
+  padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right))
+           max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+}
+[hidden] { display: none !important; }
+
+/* ---- card: every screen is one ---- */
+.screen {
+  background: #fff; border: 2px solid var(--p-900); border-radius: 16px;
+  box-shadow: 0 5px 0 0 var(--p-900); padding: 16px;
+}
+
+/* ---- buttons: yellow, chunky, press-down ---- */
+button {
+  font: inherit; font-weight: 800; color: var(--p-900); background: var(--y-500);
+  border: 2px solid var(--p-900); border-radius: 12px; padding: 8px 14px; min-height: 40px;
+  box-shadow: 0 4px 0 0 var(--p-900); cursor: pointer;
+  transition: background .12s, transform .05s, box-shadow .05s;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+button:hover:not(:disabled) { background: var(--y-300); }
+button:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 0 var(--p-900); }
+button:disabled { opacity: .5; cursor: not-allowed; box-shadow: none; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--p-400); outline-offset: 2px; }
+button.active { background: var(--p-700); color: #fff; }
+button.active:hover:not(:disabled) { background: var(--p-600); }
+button.ghost { background: transparent; border-color: transparent; box-shadow: none; color: var(--p-600); }
+button.ghost:hover:not(:disabled) { background: var(--p-100); }
+
+input {
+  font: inherit; font-weight: 800; color: var(--p-900); background: #fff; text-align: center;
+  border: 2px solid var(--p-200); border-radius: 12px; padding: 10px; text-transform: uppercase;
+}
+input:focus { border-color: var(--p-700); box-shadow: 0 0 0 3px #46178f33; outline: none; }
+
+/* ---- menus ---- */
+.menu { display: flex; flex-direction: column; gap: 12px; align-items: stretch; text-align: center; padding: 24px 20px; }
+.menu h1 { font-size: 38px; margin: 0; color: var(--p-700); letter-spacing: -.01em; }
+.menu h2 { margin: 0; color: var(--p-700); }
+.menu p { margin: 0; }
+.tagline, .muted { color: var(--p-600); }
+.code {
+  font-size: 32px; font-weight: 800; letter-spacing: .12em; padding: 12px;
+  border: 2px dashed var(--p-400); border-radius: 12px; background: var(--y-100); color: var(--p-800);
+}
+.menu button { font-size: 17px; min-height: 48px; }
+
+/* ---- game ---- */
+.game header { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+.title { display: flex; gap: 10px; align-items: baseline; }
+.title u { font-weight: 800; font-size: 18px; color: var(--p-700); }
+.title span { color: var(--p-600); font-size: 13px; }
+.status { display: flex; justify-content: space-between; font-weight: 800; }
+#time { background: var(--p-700); color: #fff; border-radius: 999px; padding: 1px 12px; }
+
+.board {
+  --cols: 7;
+  display: grid; grid-template-columns: repeat(var(--cols), 1fr);
+  border: 2px solid var(--p-900); border-radius: 12px; overflow: hidden; background: var(--fog);
+  /* Fit the board to the smaller of card width and available height so the whole
+     game stays on screen in portrait or landscape. */
+  width: min(100%, calc((100dvh - 290px) * 1.02));
+  min-width: 220px; margin-inline: auto;
+}
+.cell {
+  aspect-ratio: 35 / 30; padding: 0; min-height: 0; border-radius: 0; box-shadow: none;
+  border: 1px solid #d3c8e6; background: var(--fog); color: var(--p-900);
+  display: grid; place-items: center; line-height: 1; font-size: clamp(14px, 4.5vw, 26px);
+}
+.cell:hover:not(:disabled) { background: var(--fog); }
+.cell:active:not(:disabled) { transform: none; box-shadow: none; }
+.cell.vis { background: var(--y-200); border-color: var(--y-300); }
+.cell.wall { background: var(--p-800); border-color: var(--p-900); }
+.cell.flag { background: var(--red-100); color: var(--red-500); border-color: var(--red-500); }
+.cell.preview { outline: 3px solid var(--p-700); outline-offset: -3px; background: var(--p-200); }
+.cell .me { color: var(--p-700); }
+.cell .foe { color: var(--red-500); }
+.cell .dev { font-size: .7em; color: var(--p-600); }
+.cell.wall .dev { color: var(--y-500); }
+
+.flag-counter { color: var(--red-500); text-align: center; margin: 10px 0 0; font-weight: 800; }
+.msg { min-height: 1.4em; text-align: center; color: var(--red-700); font-weight: 800; margin: 4px 0; }
+.legend { display: flex; gap: 14px; color: var(--p-600); font-size: 12px; justify-content: center; font-weight: 700; }
+.swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -2px; border: 1px solid var(--y-300); }
+.swatch.vis { background: var(--y-200); }
+.swatch.flag { background: var(--red-100); color: var(--red-500); border-color: var(--red-500); font-size: 9px; line-height: 10px; text-align: center; font-style: normal; }
+
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 12px 0 8px; }
+.toolbar button { min-height: 44px; min-width: 44px; } /* comfortable touch targets */
+#btn-quit { display: block; margin: 0 auto; }
+
+/* Large screens: bigger text, roomier board. */
+@media (min-width: 700px) and (min-height: 760px) {
+  #app { width: min(100%, 720px); }
+  body { font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) { button { transition: none; } }
+
+/* app logo (pixel art: keep the edges sharp) */
+.logo {
+  display: block; margin: 0 auto 4px; width: 96px; height: 96px;
+  image-rendering: pixelated; border: 2px solid var(--p-900); border-radius: 12px;
+  box-shadow: 0 4px 0 0 var(--p-900);
+}

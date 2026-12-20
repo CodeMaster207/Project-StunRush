@@ -1,0 +1,11 @@
+{
+  "name": "tankrush",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "TankRush - turn-based capture-the-flag with fog of war",
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "test": "node --test tests/"
+  }
+}

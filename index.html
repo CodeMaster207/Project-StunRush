@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#46178f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <title>TankRush</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main id="app">
+
+  <!-- Pairing page (gamemode) -->
+  <section id="screen-menu" class="screen menu">
+    <img class="logo" src="icons/icon-192.png" alt="" width="96" height="96">
+    <h1>TankRush</h1>
+    <p class="tagline">Capture the flag to win!</p>
+    <button id="btn-single">singleplayer</button>
+    <button id="btn-multi">multiplayer</button>
+    <button id="btn-server" disabled title="Not built yet">room server</button>
+  </section>
+
+  <!-- Pairing page (network) -->
+  <section id="screen-pair" class="screen menu" hidden>
+    <h2>Your room code</h2>
+    <div id="room-code" class="code">------</div>
+    <p>Share this code with your friend to type it in!</p>
+    <p id="pair-status" class="muted">Waiting for a friend to join&hellip;</p>
+    <p>Or type in the code yourself!</p>
+    <input id="join-code" placeholder="ABC1234" maxlength="12" autocomplete="off" spellcheck="false">
+    <button id="btn-join">join</button>
+    <button id="btn-pair-back" class="ghost">back</button>
+  </section>
+
+  <!-- Control page (the game) -->
+  <section id="screen-game" class="screen game" hidden>
+    <header>
+      <div class="title"><u>TankRush</u><span>Capture the flag to win!</span></div>
+      <div class="status">
+        <span id="time">Time: 10s</span>
+        <span id="turn">Current Turn: Player A</span>
+      </div>
+    </header>
+
+    <div id="board" class="board" role="grid" aria-label="Game board"></div>
+    <p id="flag-counter" class="flag-counter"></p>
+    <p id="msg" class="msg" role="status"></p>
+
+    <div class="legend">
+      <span><i class="swatch vis"></i> viewable area</span>
+      <span><i class="swatch flag">&#9873;</i> flag (needs a scout)</span>
+    </div>
+
+    <div class="toolbar" role="toolbar" aria-label="Actions">
+      <button data-tool="move" class="active" title="Click an adjacent cell, or use arrow keys / WASD">Move</button>
+      <button data-tool="tank" title="Deploy up to 2 cells away; destroys a wall">Tank</button>
+      <button data-tool="scout" title="Deploy anywhere; reveals 3x3">Scout</button>
+      <button data-tool="wallL" title="Place an L-shaped wall">Wall L</button>
+      <button data-tool="wallI" title="Place a straight wall">Wall I</button>
+      <button id="btn-rotate" title="Rotate wall (R)">&#10227;</button>
+      <button id="btn-pass" title="Skip your turn">Pass</button>
+    </div>
+    <button id="btn-quit" class="ghost">leave game</button>
+  </section>
+
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
